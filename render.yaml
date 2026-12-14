@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: dekont-shield-ai
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ALLOWED_CHAT_IDS
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-5.4-mini
