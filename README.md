@@ -1,0 +1,2 @@
+# Dekont Shield AI
+Telegram PDF / JPEG / PNG receipt inspection pilot for Render Free. No real receipts or secrets belong in this repository. Configure TELEGRAM_BOT_TOKEN, OPENAI_API_KEY and ALLOWED_CHAT_IDS in Render. Add bot to group, use /chatid, set allowed IDs and disable BotFather group privacy if automatic analysis is required. Documents are sent to OpenAI API; process only authorized data. No bank verification, no video, no persistent queue or duplicate database. Free service may sleep. Test with synthetic data before production.
