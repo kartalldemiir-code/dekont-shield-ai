@@ -1,0 +1,7 @@
+{
+  "name": "blue-mud-f7f5",
+  "main": "cloudflare/simple-telegram.js",
+  "compatibility_date": "2026-12-14",
+  "workers_dev": true,
+  "keep_vars": true
+}
