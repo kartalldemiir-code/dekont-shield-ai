@@ -1,6 +1,10 @@
 name: Cloudflare - Botu kur
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/cloudflare-deploy.yml'
 permissions:
   contents: read
 concurrency:
