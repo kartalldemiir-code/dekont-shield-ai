@@ -1,0 +1,40 @@
+name: Cloudflare - Botu kur
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dekont-cloudflare-deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check credentials and code
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$CLOUDFLARE_API_TOKEN" || -z "$CLOUDFLARE_ACCOUNT_ID" ]]; then
+            echo 'Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID as repository Actions secrets.'
+            exit 1
+          fi
+          node --check cloudflare/worker.js
+      - name: Deploy free Worker and queue
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx --yes wrangler@4 queues create dekont-shield-receipts || {
+            npx --yes wrangler@4 queues list | grep -F 'dekont-shield-receipts' >/dev/null
+          }
+          npx --yes wrangler@4 deploy --keep-vars
+      - name: Deployment summary
+        run: echo 'Worker deployment completed. Add Telegram and OpenAI secrets in Cloudflare dashboard.' >> "$GITHUB_STEP_SUMMARY"
