@@ -1,26 +1,7 @@
 {
-  "name": "dekont-shield-ai",
-  "main": "cloudflare/worker.js",
+  "name": "blue-mud-f7f5",
+  "main": "cloudflare/simple-telegram.js",
   "compatibility_date": "2026-12-14",
   "workers_dev": true,
-  "vars": {
-    "OPENAI_MODEL": "gpt-5.4-mini"
-  },
-  "queues": {
-    "producers": [
-      {
-        "binding": "RECEIPTS",
-        "queue": "dekont-shield-receipts"
-      }
-    ],
-    "consumers": [
-      {
-        "queue": "dekont-shield-receipts",
-        "max_batch_size": 1,
-        "max_batch_timeout": 1,
-        "max_retries": 2
-      }
-    ]
-  },
   "keep_vars": true
 }
