@@ -1,4 +1,0 @@
-TELEGRAM_BOT_TOKEN= # BotFather token; enter only on Cloudflare
-OPENAI_API_KEY= # OpenAI API key; enter only on Cloudflare
-WEBHOOK_SECRET= # Generate a random secret of 32-128 letters, digits, underscores or hyphens
-ALLOWED_CHAT_IDS= # Telegram group ID; leave unset until /chatid if not known
